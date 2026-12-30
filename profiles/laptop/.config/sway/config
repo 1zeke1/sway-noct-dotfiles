@@ -1,0 +1,155 @@
+# Sway + Noctalia • Laptop single-monitor configuration (zeke's dotfiles)
+
+set $mod Mod4
+set $term alacritty
+set $browser brave-origin
+set $files dolphin
+
+# ─── Display (auto-detected) ──────────────────────────────────────────────────
+output * scale 1
+
+# ─── Input (Touchpad + Keyboard + Mouse) ──────────────────────────────────────
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0
+}
+
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+input type:keyboard {
+    xkb_numlock enabled
+}
+
+focus_follows_mouse yes
+floating_modifier $mod normal
+seat seat0 xcursor_theme capitaine-cursors 24
+
+# ─── Visuals ──────────────────────────────────────────────────────────────────
+font pango:JetBrainsMono Nerd Font 10
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+gaps inner 8
+gaps outer 4
+
+# Noctalia live-synced colors
+include ~/.config/sway/noctalia
+
+# ─── App Window Rules ─────────────────────────────────────────────────────────
+for_window [app_id="dev.noctalia.Noctalia"] floating enable, resize set 1080 920
+for_window [class="steam" title="^(?!Steam$).*"] floating enable
+
+# ─── Menus & System ───────────────────────────────────────────────────────────
+bindsym $mod+space exec noctalia msg panel-toggle launcher
+bindsym $mod+Alt+space exec noctalia msg panel-toggle launcher /
+bindsym $mod+Escape exec noctalia msg panel-toggle session
+bindsym $mod+Ctrl+l exec noctalia msg session lock
+bindsym $mod+Shift+space exec noctalia msg bar-toggle
+bindsym $mod+Ctrl+t exec noctalia msg settings-toggle theme
+bindsym $mod+Ctrl+w exec noctalia msg panel-toggle wallpaper
+bindsym $mod+Ctrl+v exec noctalia msg panel-toggle clipboard
+bindsym $mod+Ctrl+e exec noctalia msg panel-toggle launcher /emo
+bindsym $mod+Ctrl+a exec noctalia msg panel-toggle control-center audio
+bindsym $mod+Ctrl+n exec noctalia msg panel-toggle control-center network
+bindsym $mod+Ctrl+b exec noctalia msg panel-toggle control-center bluetooth
+bindsym $mod+Ctrl+p exec noctalia msg panel-toggle control-center power
+bindsym $mod+Ctrl+h exec noctalia msg panel-toggle control-center system
+bindsym $mod+Ctrl+o exec noctalia msg panel-toggle control-center home
+bindsym $mod+Ctrl+d exec noctalia msg settings-toggle display
+bindsym $mod+Ctrl+Alt+d exec noctalia msg panel-toggle calendar
+bindsym $mod+Ctrl+Alt+w exec noctalia msg panel-toggle control-center weather
+bindsym $mod+Ctrl+i exec noctalia msg caffeine-toggle
+bindsym $mod+Ctrl+Alt+comma exec noctalia msg notification-dnd-toggle
+bindsym $mod+comma exec noctalia msg notification-invoke-latest
+bindsym $mod+Shift+comma exec noctalia msg notification-clear-active
+bindsym $mod+Ctrl+comma exec noctalia msg panel-toggle notifications
+bindsym Alt+Tab exec noctalia msg window-switcher hold workspace
+bindsym Alt+Shift+Tab exec noctalia msg window-switcher hold workspace reverse
+bindsym $mod+Ctrl+Shift+r reload
+
+# ─── Apps ─────────────────────────────────────────────────────────────────────
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec $browser
+bindsym $mod+Shift+Alt+b exec $browser --incognito
+bindsym $mod+Shift+f exec $files
+bindsym $mod+Shift+t exec $term -e btop
+bindsym $mod+Shift+n exec kate
+bindsym $mod+Shift+q exec kcalc
+
+# ─── Window Management ────────────────────────────────────────────────────────
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+t floating toggle
+bindsym $mod+j layout toggle split
+bindsym $mod+g layout toggle tabbed split
+bindsym $mod+s scratchpad show
+bindsym $mod+Alt+s move scratchpad
+
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Down move down
+
+# Resize
+bindsym $mod+minus resize grow width 50px
+bindsym $mod+equal resize shrink width 50px
+bindsym $mod+Shift+minus resize grow height 50px
+bindsym $mod+Shift+equal resize shrink height 50px
+bindsym $mod+Alt+minus resize grow width 10px
+bindsym $mod+Alt+equal resize shrink width 10px
+bindsym $mod+Shift+Alt+minus resize grow height 10px
+bindsym $mod+Shift+Alt+equal resize shrink height 10px
+
+# Workspaces (native single-screen)
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+bindsym $mod+Shift+1 move container to workspace number 1, workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2, workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3, workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4, workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5, workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6, workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7, workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8, workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9, workspace number 9
+
+bindsym $mod+Tab workspace next
+bindsym $mod+Shift+Tab workspace prev
+bindsym $mod+Ctrl+Tab workspace back_and_forth
+
+# ─── Screenshots, Color Picker & Laptop Hardware Keys ─────────────────────────
+bindsym Print exec noctalia msg screenshot-region
+bindsym $mod+Print exec noctalia msg color-pick
+
+bindsym XF86AudioRaiseVolume exec noctalia msg volume-up
+bindsym XF86AudioLowerVolume exec noctalia msg volume-down
+bindsym XF86AudioMute exec noctalia msg volume-mute
+bindsym XF86AudioMicMute exec noctalia msg mic-mute
+bindsym XF86MonBrightnessUp exec noctalia msg brightness-up
+bindsym XF86MonBrightnessDown exec noctalia msg brightness-down
+
+# ─── Autostart ────────────────────────────────────────────────────────────────
+for_window [app_id="polkit-gnome-authentication-agent-1"] floating enable, sticky enable
+exec_always --no-startup-id sh -c 'XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share" dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_DATA_DIRS'
+exec --no-startup-id sh -c 'command -v gnome-keyring-daemon >/dev/null && ! pgrep -u "$USER" -x gnome-keyring-d >/dev/null && gnome-keyring-daemon --start --components=secrets'
+exec sh -c 'export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"; exec noctalia'
+exec_always --no-startup-id sh -c 'pgrep -x polkit-gnome-authentication-agent-1 >/dev/null || { [ -x /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 ] && exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; }'
+exec_always --no-startup-id sh -c 'command -v autotiling >/dev/null && pkill -x autotiling; command -v autotiling >/dev/null && exec autotiling'

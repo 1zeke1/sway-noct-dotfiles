@@ -1,0 +1,176 @@
+# Sway + Noctalia • Desktop dual-monitor configuration (zeke's dotfiles)
+# Hardware: Ryzen 5 3600 + RX 6600 + LG UltraGear 180Hz (DP-1) + MSI G24C4 144Hz (HDMI-A-1)
+
+set $mod Mod4
+set $term alacritty
+set $browser brave-origin
+set $files dolphin
+
+# ─── Monitors & FreeSync (VRR) ────────────────────────────────────────────────
+output HDMI-A-1 {
+    mode 1920x1080@144.013Hz
+    pos 0 0
+    scale 1
+    adaptive_sync off
+}
+
+output DP-1 {
+    mode 1920x1080@180.000Hz
+    pos 1920 0
+    scale 1
+    adaptive_sync on
+    allow_tearing yes
+}
+
+focus output DP-1
+
+# ─── Input (Raw 1:1 Gaming Mouse + Keyboard) ──────────────────────────────────
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0
+}
+
+input type:keyboard {
+    xkb_numlock enabled
+}
+
+focus_follows_mouse yes
+floating_modifier $mod normal
+seat seat0 xcursor_theme capitaine-cursors 24
+
+# ─── Visuals ──────────────────────────────────────────────────────────────────
+font pango:JetBrainsMono Nerd Font 10
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+gaps inner 8
+gaps outer 4
+
+# Noctalia live-synced colors
+include ~/.config/sway/noctalia
+
+# LG 1–3, MSI 6–8
+workspace 1 output DP-1
+workspace 2 output DP-1
+workspace 3 output DP-1
+workspace 6 output HDMI-A-1
+workspace 7 output HDMI-A-1
+workspace 8 output HDMI-A-1
+
+# ─── Gaming & App Window Rules ────────────────────────────────────────────────
+for_window [app_id="gamescope"] move to output DP-1, fullscreen enable, inhibit_idle fullscreen, allow_tearing yes
+for_window [app_id="cs2"] move to output DP-1, fullscreen enable, inhibit_idle fullscreen, allow_tearing yes
+for_window [app_id="pengvin-title"] move to output DP-1, inhibit_idle fullscreen, allow_tearing yes
+for_window [class="^steam_app_.*"] move to output DP-1, inhibit_idle fullscreen, allow_tearing yes
+for_window [app_id="^steam_app_.*"] move to output DP-1, inhibit_idle fullscreen, allow_tearing yes
+for_window [class="(?i).*\.exe$"] move to output DP-1, inhibit_idle fullscreen, allow_tearing yes
+for_window [app_id="(?i).*\.exe$"] move to output DP-1, inhibit_idle fullscreen, allow_tearing yes
+
+for_window [app_id="dev.noctalia.Noctalia"] floating enable, resize set 1080 920
+for_window [class="steam" title="^(?!Steam$).*"] floating enable
+
+# ─── Menus & System ───────────────────────────────────────────────────────────
+bindsym $mod+space exec noctalia msg panel-toggle launcher
+bindsym $mod+Alt+space exec noctalia msg panel-toggle launcher /
+bindsym $mod+Escape exec noctalia msg panel-toggle session
+bindsym $mod+Ctrl+l exec noctalia msg session lock
+bindsym $mod+Shift+space exec noctalia msg bar-toggle
+bindsym $mod+Ctrl+t exec noctalia msg settings-toggle theme
+bindsym $mod+Ctrl+w exec noctalia msg panel-toggle wallpaper
+bindsym $mod+Ctrl+v exec noctalia msg panel-toggle clipboard
+bindsym $mod+Ctrl+e exec noctalia msg panel-toggle launcher /emo
+bindsym $mod+Ctrl+a exec noctalia msg panel-toggle control-center audio
+bindsym $mod+Ctrl+n exec noctalia msg panel-toggle control-center network
+bindsym $mod+Ctrl+h exec noctalia msg panel-toggle control-center system
+bindsym $mod+Ctrl+o exec noctalia msg panel-toggle control-center home
+bindsym $mod+Ctrl+d exec noctalia msg settings-toggle display
+bindsym $mod+Ctrl+Alt+d exec noctalia msg panel-toggle calendar
+bindsym $mod+Ctrl+Alt+w exec noctalia msg panel-toggle control-center weather
+bindsym $mod+Ctrl+i exec noctalia msg caffeine-toggle
+bindsym $mod+Ctrl+Alt+comma exec noctalia msg notification-dnd-toggle
+bindsym $mod+comma exec noctalia msg notification-invoke-latest
+bindsym $mod+Shift+comma exec noctalia msg notification-clear-active
+bindsym $mod+Ctrl+comma exec noctalia msg panel-toggle notifications
+bindsym Alt+Tab exec noctalia msg window-switcher hold workspace
+bindsym Alt+Shift+Tab exec noctalia msg window-switcher hold workspace reverse
+bindsym Ctrl+Alt+Tab focus output right
+bindsym Ctrl+Alt+Shift+Tab focus output left
+bindsym $mod+Ctrl+Shift+r reload
+
+# ─── Apps ─────────────────────────────────────────────────────────────────────
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+Return exec $browser
+bindsym $mod+Shift+Alt+b exec $browser --incognito
+bindsym $mod+Shift+f exec $files
+bindsym $mod+Shift+t exec $term -e btop
+bindsym $mod+Shift+n exec kate
+bindsym $mod+Shift+q exec kcalc
+
+# ─── Window Management ────────────────────────────────────────────────────────
+bindsym $mod+q kill
+bindsym $mod+f fullscreen toggle
+bindsym $mod+t floating toggle
+bindsym $mod+j layout toggle split
+bindsym $mod+g layout toggle tabbed split
+bindsym $mod+s scratchpad show
+bindsym $mod+Alt+s move scratchpad
+
+# Focus (crosses monitors automatically)
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+
+# Move / Swap (crosses monitors automatically)
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Down move down
+
+# Move directly to adjacent monitor & follow
+bindsym $mod+Ctrl+Shift+Left move container to output left, focus output left
+bindsym $mod+Ctrl+Shift+Right move container to output right, focus output right
+
+# Resize
+bindsym $mod+minus resize grow width 50px
+bindsym $mod+equal resize shrink width 50px
+bindsym $mod+Shift+minus resize grow height 50px
+bindsym $mod+Shift+equal resize shrink height 50px
+bindsym $mod+Alt+minus resize grow width 10px
+bindsym $mod+Alt+equal resize shrink width 10px
+bindsym $mod+Shift+Alt+minus resize grow height 10px
+bindsym $mod+Shift+Alt+equal resize shrink height 10px
+bindsym $mod+Ctrl+minus resize grow width 100px
+bindsym $mod+Ctrl+equal resize shrink width 100px
+bindsym $mod+Shift+Ctrl+minus resize grow height 100px
+bindsym $mod+Shift+Ctrl+equal resize shrink height 100px
+
+# Local workspace shortcuts on the focused output
+set $localws exec ~/.config/sway/local-workspace
+bindsym $mod+1 $localws 1
+bindsym $mod+2 $localws 2
+bindsym $mod+3 $localws 3
+bindsym $mod+Shift+1 $localws 1 follow
+bindsym $mod+Shift+2 $localws 2 follow
+bindsym $mod+Shift+3 $localws 3 follow
+bindsym $mod+Shift+Alt+1 $localws 1 move
+bindsym $mod+Shift+Alt+2 $localws 2 move
+bindsym $mod+Shift+Alt+3 $localws 3 move
+bindsym $mod+Tab $localws next
+bindsym $mod+Shift+Tab $localws prev
+bindsym $mod+Ctrl+Tab workspace back_and_forth
+
+# ─── Screenshots & Color Picker ───────────────────────────────────────────────
+bindsym Print exec noctalia msg screenshot-region
+bindsym $mod+Print exec noctalia msg color-pick
+
+# ─── Autostart ────────────────────────────────────────────────────────────────
+for_window [app_id="polkit-gnome-authentication-agent-1"] floating enable, sticky enable
+exec_always --no-startup-id sh -c 'XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share" dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway AMD_VULKAN_ICD=RADV MESA_SHADER_CACHE_MAX_SIZE=12G XDG_DATA_DIRS'
+exec --no-startup-id sh -c 'command -v gnome-keyring-daemon >/dev/null && ! pgrep -u "$USER" -x gnome-keyring-d >/dev/null && gnome-keyring-daemon --start --components=secrets'
+exec sh -c 'export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"; exec noctalia'
+exec_always --no-startup-id sh -c 'pgrep -x polkit-gnome-authentication-agent-1 >/dev/null || { [ -x /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 ] && exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1; }'
+exec_always --no-startup-id sh -c 'command -v autotiling >/dev/null && pkill -x autotiling; command -v autotiling >/dev/null && exec autotiling'
+
+# Highlight the visible workspace on each Noctalia bar
+exec_always --no-startup-id ~/.config/sway/workspace-colors

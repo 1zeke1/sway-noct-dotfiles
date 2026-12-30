@@ -1,0 +1,76 @@
+# Dual-monitor top bar for Sway + Noctalia
+[bar.default]
+thickness = 32
+padding = 12
+widget_spacing = 8
+font_weight = 600
+margin_edge = 6
+margin_ends = 10
+background_opacity = 0.80
+border = "outline_variant"
+border_width = 1.0
+compositor_blur = false
+shadow = true
+concave_edge_corners = false
+radius = 12
+radius_top_left = 12
+radius_top_right = 12
+radius_bottom_left = 12
+radius_bottom_right = 12
+start = ["launcher","wallpaper","lg1","lg2","lg3"]
+center = ["clock"]
+end = ["media","tray","noctalia/notes:notes","notifications","network","bluetooth","volume","brightness","battery","control-center","session"]
+
+[bar.default.monitor."HDMI-A-1"]
+start = ["launcher","wallpaper","msi1","msi2","msi3"]
+
+[shell.launcher]
+app_grid = true
+
+[widget.lg1]
+type = "custom_button"
+glyph = ""
+label = "1"
+tooltip = "LG · Desktop 1"
+[widget.lg1.actions]
+left = "exec swaymsg 'focus output DP-1, workspace --no-auto-back-and-forth number 1'"
+
+[widget.lg2]
+type = "custom_button"
+glyph = ""
+label = "2"
+tooltip = "LG · Desktop 2"
+[widget.lg2.actions]
+left = "exec swaymsg 'focus output DP-1, workspace --no-auto-back-and-forth number 2'"
+
+[widget.lg3]
+type = "custom_button"
+glyph = ""
+label = "3"
+tooltip = "LG · Desktop 3"
+[widget.lg3.actions]
+left = "exec swaymsg 'focus output DP-1, workspace --no-auto-back-and-forth number 3'"
+
+[widget.msi1]
+type = "custom_button"
+glyph = ""
+label = "1"
+tooltip = "MSI · Desktop 1"
+[widget.msi1.actions]
+left = "exec swaymsg 'focus output HDMI-A-1, workspace --no-auto-back-and-forth number 6'"
+
+[widget.msi2]
+type = "custom_button"
+glyph = ""
+label = "2"
+tooltip = "MSI · Desktop 2"
+[widget.msi2.actions]
+left = "exec swaymsg 'focus output HDMI-A-1, workspace --no-auto-back-and-forth number 7'"
+
+[widget.msi3]
+type = "custom_button"
+glyph = ""
+label = "3"
+tooltip = "MSI · Desktop 3"
+[widget.msi3.actions]
+left = "exec swaymsg 'focus output HDMI-A-1, workspace --no-auto-back-and-forth number 8'"

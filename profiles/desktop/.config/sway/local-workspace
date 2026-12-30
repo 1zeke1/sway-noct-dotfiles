@@ -1,0 +1,21 @@
+#!/bin/bash
+set -eu
+read -r output current < <(swaymsg -rt get_workspaces | jq -r '.[] | select(.focused) | "\(.output) \(.num)"')
+case "$output" in
+    DP-1) base=1 ;;
+    HDMI-A-1) base=6 ;;
+    *) exit 1 ;;
+esac
+case "$1" in
+    1|2|3) target=$((base + $1 - 1)) ;;
+    next) target=$((base + (current - base + 1 + 30) % 3)) ;;
+    prev) target=$((base + (current - base + 2 + 30) % 3)) ;;
+    *) exit 1 ;;
+esac
+switch="workspace --no-auto-back-and-forth number $target"
+move="move container to workspace number $target"
+case "${2:-switch}" in
+    switch) swaymsg "$switch" ;;
+    follow) swaymsg "$move; $switch" ;;
+    move) swaymsg "$move" ;;
+esac

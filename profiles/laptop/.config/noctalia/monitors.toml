@@ -1,0 +1,25 @@
+# Single-monitor floating bar for Sway + Noctalia (laptop profile)
+[bar.default]
+thickness = 32
+padding = 12
+widget_spacing = 8
+font_weight = 600
+margin_edge = 6
+margin_ends = 10
+background_opacity = 0.80
+border = "outline_variant"
+border_width = 1.0
+compositor_blur = false
+shadow = true
+concave_edge_corners = false
+radius = 12
+radius_top_left = 12
+radius_top_right = 12
+radius_bottom_left = 12
+radius_bottom_right = 12
+start = ["launcher","wallpaper","workspaces"]
+center = ["clock"]
+end = ["media","tray","noctalia/notes:notes","notifications","network","bluetooth","volume","brightness","battery","control-center","session"]
+
+[shell.launcher]
+app_grid = true
